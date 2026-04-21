@@ -1,0 +1,14 @@
+name: Keep Hugging Face Space Awake
+on:
+  schedule:
+    # This runs every 24 hours to reset the 48-hour sleep timer
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allows you to run it manually for testing
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping HF Space
+        run: |
+          curl -I https://test3124eyrty-test.hf.space
